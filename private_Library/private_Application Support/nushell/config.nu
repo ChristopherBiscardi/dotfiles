@@ -125,13 +125,6 @@ $env.config = {
   #   marker: "? "
   # }
   hooks: {
-    pre_prompt: [{ ||
-    if (which direnv | is-empty) {
-      return
-    }
-
-    direnv export json | from json | default {} | load-env
-  }]
   }
   keybindings: [
     {
@@ -315,14 +308,6 @@ def wav-to-video [file] {
   ffmpeg -i audio-with-black-video.mkv audio-with-black-video.mp4
 }
 
-[{ ||
-      if (which direnv | is-empty) {
-        return
-      }
-
-      direnv export json | from json | default {} | load-env
-    }]
-
         
 # def --env load-direnv-for-zellij [] {
 #   let direnv = (direnv export json | from json)
@@ -330,13 +315,30 @@ def wav-to-video [file] {
 #   $direnv | load-env
 # }
 
-def --env load-direnv-for-zellij [] {
+# def --env load-direnv-for-zellij [] {
+#   if (which direnv | is-empty) {
+#     return
+#   }
+
+#   direnv export json | from json | default {} | load-env
+# }
+
+# source ~/.local/share/atuin/init.nu
+
+
+use std/config *
+
+# Initialize the PWD hook as an empty list if it doesn't exist
+$env.config.hooks.env_change.PWD = $env.config.hooks.env_change.PWD? | default []
+
+$env.config.hooks.env_change.PWD ++= [{||
   if (which direnv | is-empty) {
+    # If direnv isn't installed, do nothing
     return
   }
 
-  direnv export json | from json | default {} | load-env
-}
-
-source ~/.local/share/atuin/init.nu
-
+  direnv export json | from json | default {} | update cells --columns [ PATH ] {
+    # If direnv changes the PATH, it will become a string and we need to re-convert it to a list
+    do (env-conversions).path.from_string $in
+  } | load-env
+}]

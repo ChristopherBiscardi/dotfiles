@@ -1,3 +1,5 @@
+;; Example Elpaca configuration -*- lexical-binding: t; -*-
+
 (require 'org)
 (require 'org-tempo)
 (org-babel-load-file "~/.emacs.d/config.org")
