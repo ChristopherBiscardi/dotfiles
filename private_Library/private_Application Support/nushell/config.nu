@@ -342,3 +342,6 @@ $env.config.hooks.env_change.PWD ++= [{||
     do (env-conversions).path.from_string $in
   } | load-env
 }]
+
+
+alias ec = emacsclient -c -n -a ""
