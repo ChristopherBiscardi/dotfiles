@@ -375,7 +375,7 @@ Install use-package support
 #+begin_src emacs-lisp
   (use-package slang-ts-mode
     :ensure (:host codeberg :repo "hikari/slang-ts-mode" :branch "main")
-    :mode "\\.slang\\'")
+    :mode "\\.slang\\'"
   )
 #+end_src
 * lsp-mode
