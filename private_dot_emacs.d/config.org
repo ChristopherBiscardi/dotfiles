@@ -371,6 +371,18 @@ Install use-package support
     :config (setq markdown-spaces-after-code-fence 0)
   )
 #+end_src
+* json
+#+begin_src emacs-lisp
+  (use-package json-mode
+    :mode ("\\.json\\'" "\\.gltf\\'")
+    )
+#+end_src
+* kdl
+#+begin_src emacs-lisp
+  (use-package kdl-mode
+    :mode "\\.kdl\\'"
+    )
+#+end_src
 * slang
 #+begin_src emacs-lisp
   (use-package slang-ts-mode
