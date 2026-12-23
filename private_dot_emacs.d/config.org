@@ -82,13 +82,28 @@ Install use-package support
     (nerd-icons-font-family "MesloLGLDZ Nerd Font")
   )
 #+end_src
-
+* modeline
+#+begin_src emacs-lisp
+  (setq-default mode-line-format
+  	      '("%e"
+  		" %b "
+  		" %p "
+  		" L%l "
+  		"%* "
+  		))
+#+end_src
 * Catpuccin
 #+BEGIN_SRC emacs-lisp
   (use-package night-owl-theme
     :config (load-theme 'night-owl :no-confirm)
     :init (setq night-owl-doc-face-as-comment t)
-  )
+    :config
+    (set-face-attribute 'mode-line-inactive nil
+  		      :box nil)
+    (set-face-attribute 'header-line nil
+    			      :box nil)
+    )
+
   ; (use-package catppuccin-theme
   ; :config (load-theme 'catppuccin :no-confirm)
   ; )
@@ -395,7 +410,11 @@ Install use-package support
   (use-package lsp-mode
     :init
     ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
-    (setq lsp-keymap-prefix "C-c l")
+    (setq
+     lsp-keymap-prefix "C-c l"
+     lsp-headerline-breadcrumb-enable-diagnostics nil
+     lsp-ui-sideline-show-diagnostics nil
+     )
     :hook (;; replace XXX-mode with concrete major-mode(e. g. python-mode)
            (rust-mode . lsp)
   	 (typst-ts-mode . lsp)

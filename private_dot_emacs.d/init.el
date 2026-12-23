@@ -28,4 +28,6 @@
  '(org-level-2 ((t (:inherit default))))
  '(outline-2 ((t (:inherit default))))
  '(org-level-1 ((t (:inherit default))))
- '(outline-1 ((t (:inherit default)))))
+ '(outline-1 ((t (:inherit default))))
+; '(mode-line-inactive ((t (:box '(:width 0)))))
+ )
